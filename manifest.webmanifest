@@ -1,0 +1,10 @@
+{
+  "name": "Lingua AI — Language Studio",
+  "short_name": "Lingua AI",
+  "description": "Your personal language learning studio.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf6f0",
+  "theme_color": "#f8efec",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

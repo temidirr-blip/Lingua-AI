@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8efec">
+<meta name="description" content="Lingua AI — your personal language learning studio.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Lingua AI — Language Studio</title>
+<style>
+:root{--cream:#fbf6f0;--paper:#fffdfa;--pink:#f1d8dc;--rose:#d99eaa;--deep:#986b75;--ink:#46383a;--muted:#927f80;--line:#eee2df;--shadow:0 12px 35px #8d657015}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+button{font:inherit;cursor:pointer}.app{max-width:1100px;margin:auto;min-height:100vh;padding:22px 22px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 25px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#f6e2e3,#d9a5af);display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:25px;box-shadow:var(--shadow)}
+.brand-name{font-family:Georgia,serif;font-size:24px;letter-spacing:-.7px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.profile{border:1px solid var(--line);background:var(--paper);border-radius:50%;width:42px;height:42px;color:var(--deep);font-weight:700}
+.welcome{margin:12px 0 23px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--deep);font-weight:700}.welcome h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(31px,5vw,48px);line-height:1.08;margin:9px 0}.welcome p{color:var(--muted);margin:0;font-size:14px}
+.hero{background:linear-gradient(120deg,#f2dce0,#f8e9e5 70%,#f5e4d9);border:1px solid #eedadd;border-radius:26px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:var(--shadow);overflow:hidden}
+.hero h2{font:400 28px/1.12 Georgia,serif;margin:9px 0}.hero p{font-size:13px;color:#806b6d;max-width:390px;line-height:1.55}
+.primary{border:0;background:var(--deep);color:white;border-radius:13px;padding:12px 17px;font-size:13px;font-weight:650;box-shadow:0 7px 18px #986b7530}
+.hero-art{width:125px;height:125px;flex:none;border-radius:50%;background:#fff9f4aa;display:grid;place-items:center;font:54px Georgia;color:#c18d98}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}.section-head h3{font:400 22px Georgia,serif;margin:0}.quiet{font-size:12px;color:var(--deep);background:none;border:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat,.panel,.tile{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:var(--shadow)}
+.stat .num{font:30px Georgia;color:var(--deep)}.stat small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.tile{display:flex;align-items:center;gap:13px;text-align:left;color:var(--ink);min-height:88px}.tile:hover{border-color:var(--rose)}.tile-icon{width:43px;height:43px;border-radius:14px;background:#f8e9e8;display:grid;place-items:center;font-size:21px}.tile b{display:block;font:18px Georgia;font-weight:400}.tile small{color:var(--muted);font-size:11px}
+.page{display:none}.page.active{display:block}.page-title{font:400 34px Georgia;margin:12px 0 7px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.lang-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.lang{border:1px solid var(--line);background:var(--paper);border-radius:17px;padding:17px;text-align:left;color:var(--ink)}.lang.selected{border:2px solid var(--rose);background:#fff7f6}.flag{font-size:26px}.lang strong{display:block;margin-top:8px;font:19px Georgia}.lang small{color:var(--muted)}
+.lesson{padding:18px;border:1px solid var(--line);background:var(--paper);border-radius:18px;margin:11px 0}.lesson-top{display:flex;justify-content:space-between;gap:10px}.pill{font-size:10px;color:var(--deep);background:#f8e9e8;border-radius:30px;padding:6px 9px;height:max-content}.lesson h3{font:21px Georgia;font-weight:400;margin:8px 0}.lesson p{font-size:12px;color:var(--muted);margin:0 0 12px}.outline{border:1px solid var(--rose);background:#fff9f8;color:var(--deep);padding:9px 13px;border-radius:11px;font-size:12px}
+.flash{background:#fff;border:1px solid var(--line);border-radius:23px;min-height:220px;display:grid;place-items:center;text-align:center;padding:25px;box-shadow:var(--shadow);cursor:pointer}.flash .word{font:38px Georgia;color:var(--deep)}.flash .hint{color:var(--muted);font-size:12px;margin-top:13px}.actions{display:flex;gap:10px;margin-top:14px}.actions button{flex:1}
+.progressbar{height:9px;background:#f2e7e4;border-radius:20px;overflow:hidden;margin:10px 0 17px}.progressbar span{display:block;height:100%;background:linear-gradient(90deg,#d99eaa,#b77d8a);border-radius:20px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffdfaed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}
+.nav{display:flex;justify-content:space-around;width:min(700px,100%);gap:4px}.nav button{border:0;background:none;color:#a28f90;padding:7px 11px;border-radius:13px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px}.nav button span{font-size:19px}.nav button.active{background:#f8e8e8;color:var(--deep);font-weight:700}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#594548;color:white;padding:11px 16px;border-radius:12px;font-size:12px;display:none;z-index:10}
+footer{text-align:center;color:#b09d9b;font:italic 12px Georgia;margin:28px 0 0}
+@media(min-width:760px){.app{padding:30px 38px 50px}.bottom{position:sticky;top:0;bottom:auto;border:1px solid var(--line);border-radius:18px;margin:0 0 28px;padding:7px}.nav{justify-content:flex-start}.nav button{flex-direction:row;font-size:12px;padding:10px 16px}.hero{padding:34px 38px}.hero-art{width:150px;height:150px;font-size:65px}}
+@media(max-width:420px){.app{padding:14px 15px 100px}.hero{padding:19px}.hero-art{width:75px;height:75px;font-size:34px}.stats{gap:8px}.stat{padding:13px}.stat .num{font-size:25px}.stat small{font-size:10px}.nav button{min-width:51px;padding:7px 5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">L</div><div><div class="brand-name">Lingua AI</div><div class="brand-sub">Language studio</div></div></div><button class="profile" aria-label="Profile" onclick="toast('Your profile will be added in a later phase.')">T</button></header>
+<nav class="bottom nav" aria-label="Main navigation">
+<button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="learn"><span>✧</span>Learn</button><button data-page="practice"><span>◉</span>Practice</button><button data-page="vocab"><span>▤</span>Words</button><button data-page="progress"><span>♡</span>Progress</button>
+</nav>
+<main>
+<section class="page active" id="home">
+<div class="welcome"><div class="eyebrow">A little progress, every day</div><h1>Your language journey<br>begins here.</h1><p>Make space for a new word, a new voice, and a new world.</p></div>
+<div class="hero"><div><div class="eyebrow">Your next little step</div><h2>Ready to practice?</h2><p>Build confidence one conversation and one useful phrase at a time.</p><button class="primary" onclick="showPage('practice')">Explore practice&nbsp; →</button></div><div class="hero-art">花</div></div>
+<div class="section-head"><h3>Your learning snapshot</h3><button class="quiet" onclick="showPage('progress')">View progress →</button></div>
+<div class="stats"><div class="stat"><div class="num" id="streak">1</div><small>Day streak</small></div><div class="stat"><div class="num" id="wordsCount">0</div><small>Words reviewed</small></div><div class="stat"><div class="num">A1</div><small>Current level</small></div></div>
+<div class="section-head"><h3>Made for your goals</h3><button class="quiet" onclick="showPage('learn')">See lessons →</button></div>
+<div class="grid">
+<button class="tile" onclick="showPage('learn')"><span class="tile-icon">📚</span><span><b>Learning path</b><small>Lessons at your pace</small></span></button>
+<button class="tile" onclick="showPage('vocab')"><span class="tile-icon">🌷</span><span><b>Vocabulary</b><small>Useful everyday words</small></span></button>
+<button class="tile" onclick="showPage('practice')"><span class="tile-icon">🎙️</span><span><b>Speaking studio</b><small>Voice & text practice</small></span></button>
+<button class="tile" onclick="showPage('progress')"><span class="tile-icon">✨</span><span><b>Your progress</b><small>Celebrate small wins</small></span></button>
+</div>
+</section>
+<section class="page" id="learn"><div class="eyebrow">Your personal pathway</div><h1 class="page-title">Choose what to learn</h1><p class="sub">Select a language to explore its starter lessons.</p>
+<div class="lang-list" id="languages">
+<button class="lang selected" data-lang="Chinese"><span class="flag">🇨🇳</span><strong>Chinese</strong><small>Mandarin · Beginner</small></button>
+<button class="lang" data-lang="English"><span class="flag">🇺🇸</span><strong>English</strong><small>American English</small></button>
+<button class="lang" data-lang="Russian"><span class="flag">🇷🇺</span><strong>Russian</strong><small>Beginner</small></button>
+<button class="lang" data-lang="Italian"><span class="flag">🇮🇹</span><strong>Italian</strong><small>Beginner</small></button>
+<button class="lang" data-lang="French"><span class="flag">🇫🇷</span><strong>French</strong><small>Beginner</small></button>
+</div>
+<div class="section-head"><h3 id="lessonHeading">Chinese starter lessons</h3></div>
+<div class="lesson"><div class="lesson-top"><span class="pill">LESSON 01 · BEGINNER</span><span>♡</span></div><h3>First greetings</h3><p>Learn a friendly hello and introduce yourself.</p><button class="outline" onclick="toast('Lesson activities are coming in Phase 3.')">Open lesson →</button></div>
+<div class="lesson"><div class="lesson-top"><span class="pill">LESSON 02 · BEGINNER</span><span>♡</span></div><h3>Everyday introductions</h3><p>Share your name and ask someone theirs.</p><button class="outline" onclick="toast('Lesson activities are coming in Phase 3.')">Open lesson →</button></div>
+</section>
+<section class="page" id="practice"><div class="eyebrow">Speak with confidence</div><h1 class="page-title">Practice studio</h1><p class="sub">Choose how you want to practice today.</p>
+<div class="lesson"><div class="tile-icon">🎧</div><h3>Voice conversation</h3><p>Talk with your AI language partner. Live AI voice conversations will be connected in Phase 4.</p><button class="outline" onclick="toast('AI voice tutor will be connected in Phase 4.')">Coming in Phase 4</button></div>
+<div class="lesson"><div class="tile-icon">💬</div><h3>Text conversation</h3><p>Practice real-life situations through a guided chat with your AI tutor.</p><button class="outline" onclick="toast('AI text tutor will be connected in Phase 4.')">Coming in Phase 4</button></div>
+<div class="lesson"><div class="tile-icon">🗣️</div><h3>Pronunciation lab</h3><p>Listen, repeat, and get feedback on your spoken language.</p><button class="outline" onclick="toast('Pronunciation tools will be added in Phase 5.')">Coming in Phase 5</button></div>
+</section>
+<section class="page" id="vocab"><div class="eyebrow">Small words, big progress</div><h1 class="page-title">Vocabulary coach</h1><p class="sub">Tap the card to reveal the meaning. Review a word to count it.</p>
+<div class="flash" id="flash" onclick="flipCard()"><div><div class="word" id="word">你好</div><div class="hint" id="meaning">Tap to reveal meaning</div></div></div>
+<div class="actions"><button class="outline" onclick="nextCard()">Next word →</button><button class="primary" onclick="reviewWord()">I know this word ✓</button></div>
+<p class="sub" style="margin-top:15px">Starter deck · Mandarin Chinese · HSK 1</p>
+</section>
+<section class="page" id="progress"><div class="eyebrow">Your steady growth</div><h1 class="page-title">Progress journal</h1><p class="sub">Your learning activity in this first version.</p>
+<div class="panel"><div class="section-head" style="margin-top:0"><h3>Vocabulary reviewed</h3><strong id="progressWords">0</strong></div><div class="progressbar"><span id="progressFill" style="width:0%"></span></div><small style="color:var(--muted)">Starter goal: review 10 words</small></div>
+<div class="panel" style="margin-top:13px"><h3 style="font:21px Georgia;font-weight:400;margin-top:0">Your learning rhythm</h3><p style="font-size:13px;color:var(--muted)">A short, consistent practice session is a lovely place to begin. Your detailed weekly reports will arrive in a later phase.</p></div>
+</section>
+</main>
+<footer>Learn gently. Grow confidently. · Lingua AI</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('.nav button')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600)}
+const words=[['你好','Hello / Hi','nǐ hǎo'],['谢谢','Thank you','xièxie'],['再见','Goodbye','zàijiàn'],['请','Please','qǐng'],['对不起','Sorry','duìbuqǐ'],['是','To be / Yes','shì']];
+let wi=0,flipped=false,reviewed=0;
+function renderWord(){document.getElementById('word').textContent=words[wi][0];document.getElementById('meaning').textContent='Tap to reveal meaning';flipped=false}
+function flipCard(){if(!flipped){document.getElementById('meaning').textContent=words[wi][1]+' · '+words[wi][2];flipped=true}else renderWord()}
+function nextCard(){wi=(wi+1)%words.length;renderWord()}
+function reviewWord(){if(!flipped){flipCard();toast('Reveal the meaning first, then mark it reviewed.');return}reviewed++;document.getElementById('wordsCount').textContent=reviewed;document.getElementById('progressWords').textContent=reviewed;document.getElementById('progressFill').style.width=Math.min(100,reviewed*10)+'%';nextCard();toast('Word reviewed. Lovely progress!')}
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.lang').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('lessonHeading').textContent=b.dataset.lang+' starter lessons';toast(b.dataset.lang+' selected. More lessons will be added in Phase 3.')}))
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
